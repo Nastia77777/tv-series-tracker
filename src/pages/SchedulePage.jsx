@@ -52,9 +52,9 @@ export const SchedulePage = () => {
         <p>As of today, there are no scheduled episode releases in this country.</p>
       )}
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         {schedule.map((item) => (
-          <div key={item.id} style={{ display: 'flex', gap: '15px', border: '1px solid #ddd', padding: '10px', borderRadius: '8px', alignItems: 'center' }}>
+          <div key={item.id} className="schedule-item">
             {item.show.image && (
               <img src={item.show.image.medium} alt={item.show.name} style={{ width: '80px', borderRadius: '4px' }} />
             )}

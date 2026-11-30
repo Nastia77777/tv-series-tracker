@@ -79,8 +79,8 @@ export const ShowDetailsPage =()=> {
     if (!show) return <p>Show not found</p>;
 
     return (
-        <div style={{display: 'flex', gap:'20px', marginTop: '20px'}}>
-            <div style={{flex: '0 0 300px'}}>
+        <div className="details-container">
+            <div className="details-image">
                 {show.image ? (
                     <img src={show.image.original} alt={show.name} style={{width: '100%', borderRadius:'8px'}} />
                 ) : (
@@ -89,7 +89,7 @@ export const ShowDetailsPage =()=> {
             }
             </div>
 
-            <div style={{flex: '1'}}>
+            <div className="details-info">
                 <h1>{show.name}</h1>
                 <p><strong>Genres:</strong> {show.genres.join(', ') || 'Not specified'}</p>
                 <p><strong>Rating:</strong> {show.rating.average ? `${show.rating.average} / 10` : 'There is none'}</p>
@@ -98,9 +98,9 @@ export const ShowDetailsPage =()=> {
 
                 <h3>Add to list:</h3>
                 <div style={{display:'flex', gap: '10px', marginBottom:'20px'}}>
-                    <button onClick={()=> handleSaveStatus('Watching')} style={{padding:'10px', cursor:'pointer'}}>Watching</button>
-                    <button onClick={()=> handleSaveStatus('Viewed')} style={{padding:'10px', cursor:'pointer'}}>Viewed</button>
-                    <button onClick={()=> handleSaveStatus('Dropped')} style={{padding:'10px', cursor:'pointer'}}>Dropped</button>
+                    <button onClick={()=> handleSaveStatus('Watching')} >Watching</button>
+                    <button onClick={()=> handleSaveStatus('Viewed')} >Viewed</button>
+                    <button onClick={()=> handleSaveStatus('Dropped')} >Dropped</button>
 
                 </div>
 
@@ -134,7 +134,7 @@ export const ShowDetailsPage =()=> {
                         
                         {successMsg && <p style={{ color: 'green', margin: 0 }}>{successMsg}</p>}
 
-                        <button type="submit" style={{ padding: '10px', cursor: 'pointer', backgroundColor: '#007bff', color: 'white', border: 'none', borderRadius: '4px' }}>
+                        <button type="submit">
                             Send review
                         </button>
                     </form>

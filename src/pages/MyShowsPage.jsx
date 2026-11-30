@@ -38,12 +38,12 @@ export const MyShowsPage =() => {
                 <p>You haven't added any TV series yet. <Link to="/">Go to search</Link></p>
             )}
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px' }}>
+            <div className="grid-container">
                 {filteredShows.map(show =>(
-                    <div key={show.id} style={{ border: '1px solid #ccc', padding: '10px', width: '200px', borderRadius: '8px', position: 'relative' }}>
+                    <div key={show.id} className="card" style={{ position: 'relative' }}>
                         <button
                         onClick={() => handleRemove(show.id)}
-                        style={{ position: 'absolute', top: '5px', right: '5px', backgroundColor: 'red', color: 'white', border: 'none', borderRadius: '50%', width: '25px', height: '25px', cursor: 'pointer' }}
+                        className="btn-delete"
                         title="Delete"
                         >
                            x 
