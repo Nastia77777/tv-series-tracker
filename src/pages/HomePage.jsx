@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { searchShows } from "../services/tvmazeAPI";
+import { searchShows } from "../services/tvmazeApi";
 
 export const HomePage = ()=> {
     const [query, setQuery] = useState('');
