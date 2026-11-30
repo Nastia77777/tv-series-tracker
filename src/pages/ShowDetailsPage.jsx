@@ -10,6 +10,11 @@ export const ShowDetailsPage =()=> {
     const [error, setError] = useState(null);
 
     const [myShows, setMyShows] = useLocalStorage('my-shows', []);
+    
+    const [rating, setRating] = useState(5);
+    const [review, setReview] = useState('');
+    const [formError, setFormError] = useState('');
+    const [successMsg, setSuccessMsg] = useState('');
 
     useEffect(() => {
         const fetchDetails = async () =>{
@@ -47,6 +52,28 @@ export const ShowDetailsPage =()=> {
         }
     };
 
+    const handleSubmitReview = (e) => {
+        e.preventDefault(); 
+        
+        if (rating < 1 || rating > 10) {
+            setFormError('The rating must be between 1 and 10.');
+            return;
+        }
+        if (review.trim().length < 10) {
+            setFormError('The review must contain at least 10 characters.');
+            return;
+        }
+
+        setFormError('');
+        setSuccessMsg('Thank you! Your feedback has been saved.');
+        
+        setReview('');
+        setRating(5);
+
+        setTimeout(() => setSuccessMsg(''), 3000);
+    };
+
+
     if (loading) return <p>Loading details...</p>;
     if (error) return <p style={{color:'red'}}>Error: {error}</p>;
     if (!show) return <p>Show not found</p>;
@@ -77,6 +104,41 @@ export const ShowDetailsPage =()=> {
 
                 </div>
 
+                <div style={{ borderTop: '1px solid #ccc', paddingTop: '20px' }}>
+                    <h3>Leave a review</h3>
+                    <form onSubmit={handleSubmitReview} style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxWidth: '400px' }}>
+                        
+                        <label>
+                            Review (1-10):
+                            <input 
+                                type="number" 
+                                min="1" 
+                                max="10" 
+                                value={rating} 
+                                onChange={(e) => setRating(Number(e.target.value))}
+                                style={{ marginLeft: '10px', padding: '5px', width: '60px' }}
+                            />
+                        </label>
+
+                        <label>
+                            Review:
+                            <textarea 
+                                value={review}
+                                onChange={(e) => setReview(e.target.value)}
+                                placeholder="What do you think about this show? (min. 10 characters)"
+                                style={{ width: '100%', height: '80px', marginTop: '5px', padding: '5px' }}
+                            />
+                        </label>
+
+                        {formError && <p style={{ color: 'red', margin: 0 }}>{formError}</p>}
+                        
+                        {successMsg && <p style={{ color: 'green', margin: 0 }}>{successMsg}</p>}
+
+                        <button type="submit" style={{ padding: '10px', cursor: 'pointer', backgroundColor: '#007bff', color: 'white', border: 'none', borderRadius: '4px' }}>
+                            Send review
+                        </button>
+                    </form>
+                </div>
 
             </div>
         </div>
