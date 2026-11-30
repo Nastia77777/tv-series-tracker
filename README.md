@@ -1,16 +1,38 @@
-# React + Vite
+# TV Series Tracker 📺
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Індивідуальний проєкт з дисципліни "Front-end розробка web-додатків". Застосунок для пошуку серіалів, відстеження статусу перегляду, залишення відгуків та перегляду розкладу виходу нових епізодів.
 
-Currently, two official plugins are available:
+## 🚀 Функціонал
+*   **Пошук серіалів:** Пошук за назвою з відображенням станів завантаження, помилки та порожнього результату.
+*   **Деталі серіалу:** Опис, жанри, рейтинг, акторський склад та список епізодів.
+*   **Мої серіали:** Збереження серіалів у статусах «Дивлюсь», «Переглянуто», «Кинув» з можливістю фільтрації та видалення.
+*   **Розклад:** Перегляд епізодів, які виходять сьогодні, з вибором країни.
+*   **Відгуки:** Контрольована форма з валідацією для оцінки серіалу (від 1 до 10) та написання відгуку.
+*   **Локальне збереження:** Дані користувача зберігаються в `localStorage` і не зникають після перезавантаження сторінки.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🛠️ Технології
+*   **React** (функціональні компоненти, хуки)
+*   **Vite** (збірка проєкту)
+*   **React Router DOM** (навігація між сторінками)
+*   **CSS** (власні стилі, рожева тема)
+*   **TVmaze API** (публічне API для даних про серіали)
 
-## React Compiler
+## 📂 Структура проєкту
+*   `src/components/` — UI-компоненти (Navbar)
+*   `src/pages/` — сторінки застосунку (Головна, Деталі, Мої серіали, Розклад)
+*   `src/services/` — функції для запитів до API
+*   `src/hooks/` — кастомні хуки (useLocalStorage)
+*   `src/utils/` — допоміжні функції
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🌐 Використане API
+[TVmaze API](https://www.tvmaze.com/api) — безкоштовне публічне API, яке не потребує ключів автентифікації.
 
-## Expanding the Oxlint configuration
+## 💻 Локальний запуск
+1. Клонуйте репозиторій: `git clone https://github.com/Nastia77777/tv-series-tracker.git`
+2. Перейдіть у папку: `cd tv-series-tracker`
+3. Встановіть залежності: `npm install`
+4. Запустіть сервер: `npm run dev`
+5. Відкрийте `http://localhost:5173` у браузері.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 🔗 Посилання
+*   **Демо (Vercel):** [посилання після деплою]
