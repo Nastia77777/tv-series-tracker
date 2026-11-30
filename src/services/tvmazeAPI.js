@@ -2,7 +2,7 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://api.tvmaze.com';
 
 const handleResponse = async (response) => {
     if (!response.ok) {
-        throw new Error(`Помилка API: ${response.status}`);
+        throw new Error(`Error API: ${response.status}`);
     }
     return response.json();
 };
