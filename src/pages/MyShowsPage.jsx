@@ -68,7 +68,7 @@ export const MyShowsPage =() => {
                         </span>
 
                         <div style={{ marginTop: '10px' }}>
-                            <Link to={`/show/${show.id}`} style={{ fontSize: '14px', color: '#007bff' }}>Read more</Link>
+                            <Link to={`/show/${show.id}`} style={{ fontSize: '14px', fontWeight: 'bold', color: 'var(--primary-color)' }}>Read more</Link>
                         </div>
 
                     </div>
