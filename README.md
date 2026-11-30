@@ -35,4 +35,4 @@
 5. Відкрийте `http://localhost:5173` у браузері.
 
 ## 🔗 Посилання
-*   **Демо (Vercel):** [посилання після деплою]
+*   **Демо (Vercel):** [https://tv-series-tracker-five.vercel.app](https://tv-series-tracker-five.vercel.app)
